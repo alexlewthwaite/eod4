@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applications — Earl of Derby Back Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Nomark';src:url('assets/fonts/nomark.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  :root{--ink:#142A3D;--ink-deep:#0E1F2E;--paper:#ECEBE2;--gilt:#B9A36A;--gilt-soft:#CBB984;--green:#4C6A54;--green-soft:#6E8C73;--red:#8B3030;--hairline:rgba(185,163,106,.30);--ink-dim:rgba(20,42,61,.66);--cream-dim:rgba(236,235,226,.62)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f4f3ee;color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;line-height:1.6}
+  h1,h2,h3{font-family:'Nomark',serif;font-weight:400;line-height:1.15;letter-spacing:.02em}
+
+  .admin-header{background:var(--ink-deep);color:var(--paper);padding:1.2rem clamp(1.2rem,4vw,3rem);display:flex;align-items:center;justify-content:space-between}
+  .admin-header h1{font-size:1.3rem;-webkit-text-stroke:.3px currentColor}
+  .admin-header a{color:var(--gilt-soft);text-decoration:none;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;transition:color .3s}
+  .admin-header a:hover{color:var(--paper)}
+
+  .admin-body{max-width:1200px;margin:0 auto;padding:clamp(1.5rem,3vw,2.5rem) clamp(1.2rem,4vw,3rem)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+  .stat-card{background:#fff;border:1px solid var(--hairline);padding:1.2rem 1.4rem}
+  .stat-card .number{font-family:'Nomark',serif;font-size:2rem;color:var(--ink);-webkit-text-stroke:.4px currentColor}
+  .stat-card .label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gilt);margin-top:.2rem}
+
+  .filters{display:flex;gap:.8rem;margin-bottom:1.5rem;flex-wrap:wrap}
+  .filter-btn{font-family:'Jost',sans-serif;font-weight:400;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:.5em 1em;border:1px solid var(--hairline);background:#fff;color:var(--ink-dim);cursor:pointer;transition:all .3s}
+  .filter-btn:hover{border-color:var(--gilt)}
+  .filter-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .filter-count{font-size:.7em;opacity:.6;margin-left:.3em}
+
+  .role-group{margin-bottom:2rem}
+  .role-group-header{font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gilt);padding-bottom:.6rem;border-bottom:1px solid var(--hairline);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+  .role-group-count{font-size:.85em;color:var(--ink-dim);font-weight:400;letter-spacing:0;text-transform:none}
+
+  .app-card{background:#fff;border:1px solid var(--hairline);padding:1.2rem 1.4rem;margin-bottom:.8rem;transition:border-color .3s}
+  .app-card:hover{border-color:var(--gilt-soft)}
+  .app-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.6rem;flex-wrap:wrap}
+  .app-card h3{font-size:1.1rem;-webkit-text-stroke:.2px currentColor;margin:0}
+  .app-card .app-date{font-size:.78rem;color:var(--ink-dim);white-space:nowrap}
+
+  .app-meta{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.88rem;color:var(--ink-dim);margin-bottom:.6rem}
+  .app-meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gilt);padding-bottom:.1em}
+  .app-meta a:hover{border-color:var(--ink)}
+
+  .app-cover{font-size:.9rem;color:var(--ink-dim);margin-bottom:.8rem;max-width:70ch;font-style:italic}
+  .app-area{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gilt);margin-bottom:.5rem}
+
+  .app-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+  .app-btn{font-family:'Jost',sans-serif;font-weight:400;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;padding:.45em 1em;border:1px solid;cursor:pointer;transition:all .3s;background:transparent}
+  .app-btn.download{border-color:var(--gilt);color:var(--gilt)}
+  .app-btn.download:hover{background:var(--gilt);color:var(--ink)}
+  .app-btn.shortlist{border-color:var(--green);color:var(--green)}
+  .app-btn.shortlist:hover{background:var(--green);color:#fff}
+  .app-btn.reject{border-color:var(--red);color:var(--red)}
+  .app-btn.reject:hover{background:var(--red);color:#fff}
+  .app-btn.delete{border-color:#ccc;color:#999;font-size:.64rem}
+  .app-btn.delete:hover{background:#ddd;color:#666}
+
+  .status-badge{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;padding:.3em .6em;border-radius:2px}
+  .status-badge.new{background:rgba(185,163,106,.15);color:var(--gilt)}
+  .status-badge.shortlisted{background:rgba(76,106,84,.12);color:var(--green)}
+  .status-badge.rejected{background:rgba(139,48,48,.08);color:var(--red)}
+
+  .empty-state{text-align:center;padding:3rem 1rem;color:var(--ink-dim)}
+  .empty-state h2{font-size:1.6rem;margin-bottom:.8rem;color:var(--ink);-webkit-text-stroke:.3px currentColor}
+  .empty-state p{font-size:.95rem;max-width:40ch;margin:0 auto}
+
+  @media(max-width:600px){.app-card-top{flex-direction:column}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+  <div class="admin-header">
+    <h1>Applications</h1>
+    <a href="index.html">← Back to site</a>
+  </div>
+
+  <div class="admin-body">
+    <div class="stats" id="stats"></div>
+    <div class="filters" id="filters"></div>
+    <div id="applications"></div>
+  </div>
+
+  <script>
+    function getApps(){
+      try{return JSON.parse(localStorage.getItem('eod-applications')||'[]')}catch(e){return[]}
+    }
+    function saveApps(apps){localStorage.setItem('eod-applications',JSON.stringify(apps))}
+
+    var currentFilter='all';
+
+    function render(){
+      var apps=getApps();
+      var container=document.getElementById('applications');
+      var statsEl=document.getElementById('stats');
+      var filtersEl=document.getElementById('filters');
+
+      // stats
+      var total=apps.length;
+      var newCount=apps.filter(function(a){return a.status==='new'}).length;
+      var shortlisted=apps.filter(function(a){return a.status==='shortlisted'}).length;
+      var rejected=apps.filter(function(a){return a.status==='rejected'}).length;
+
+      statsEl.innerHTML=
+        '<div class="stat-card"><div class="number">'+total+'</div><div class="label">Total applications</div></div>'+
+        '<div class="stat-card"><div class="number">'+newCount+'</div><div class="label">New / unreviewed</div></div>'+
+        '<div class="stat-card"><div class="number">'+shortlisted+'</div><div class="label">Shortlisted</div></div>'+
+        '<div class="stat-card"><div class="number">'+rejected+'</div><div class="label">Rejected</div></div>';
+
+      // get unique roles
+      var roles={};
+      apps.forEach(function(a){
+        if(!roles[a.role]) roles[a.role]=[];
+        roles[a.role].push(a);
+      });
+
+      // filters
+      var filterHtml='<button class="filter-btn'+(currentFilter==='all'?' active':'')+'" onclick="setFilter(\'all\')">All<span class="filter-count">'+total+'</span></button>';
+      Object.keys(roles).sort().forEach(function(role){
+        filterHtml+='<button class="filter-btn'+(currentFilter===role?' active':'')+'" onclick="setFilter(\''+role.replace(/'/g,"\\'")+'\')">'+role+'<span class="filter-count">'+roles[role].length+'</span></button>';
+      });
+      filtersEl.innerHTML=filterHtml;
+
+      if(total===0){
+        container.innerHTML='<div class="empty-state"><h2>No applications yet</h2><p>Applications submitted through the careers page will appear here for review.</p></div>';
+        return;
+      }
+
+      // filter
+      var filtered=currentFilter==='all' ? apps : apps.filter(function(a){return a.role===currentFilter});
+      var filteredRoles={};
+      filtered.forEach(function(a){
+        if(!filteredRoles[a.role]) filteredRoles[a.role]=[];
+        filteredRoles[a.role].push(a);
+      });
+
+      var html='';
+      var sortedRoles=Object.keys(filteredRoles).sort();
+      sortedRoles.forEach(function(role){
+        var roleApps=filteredRoles[role].sort(function(a,b){return new Date(b.date)-new Date(a.date)});
+        html+='<div class="role-group">';
+        html+='<div class="role-group-header">'+role+' <span class="role-group-count">('+roleApps.length+' application'+(roleApps.length!==1?'s':'')+')</span></div>';
+
+        roleApps.forEach(function(app){
+          var d=new Date(app.date);
+          var dateStr=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+          var timeStr=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+
+          html+='<div class="app-card" id="app-'+app.id+'">';
+          html+='<div class="app-card-top">';
+          html+='<div><h3>'+esc(app.name)+'</h3>';
+          if(app.area) html+='<div class="app-area">Interest: '+esc(app.area)+'</div>';
+          html+='</div>';
+          html+='<div style="display:flex;align-items:center;gap:.8rem">';
+          html+='<span class="status-badge '+app.status+'">'+app.status+'</span>';
+          html+='<span class="app-date">'+dateStr+' · '+timeStr+'</span>';
+          html+='</div></div>';
+
+          html+='<div class="app-meta">';
+          html+='<span><a href="mailto:'+esc(app.email)+'">'+esc(app.email)+'</a></span>';
+          if(app.phone) html+='<span><a href="tel:'+esc(app.phone)+'">'+esc(app.phone)+'</a></span>';
+          html+='<span>CV: '+esc(app.cvName)+'</span>';
+          html+='</div>';
+
+          if(app.cover){
+            html+='<div class="app-cover">"'+esc(app.cover)+'"</div>';
+          }
+
+          html+='<div class="app-actions">';
+          html+='<button class="app-btn download" onclick="downloadCV('+app.id+')">Download CV</button>';
+          if(app.status!=='shortlisted') html+='<button class="app-btn shortlist" onclick="setStatus('+app.id+',\'shortlisted\')">Shortlist</button>';
+          if(app.status!=='rejected') html+='<button class="app-btn reject" onclick="setStatus('+app.id+',\'rejected\')">Reject</button>';
+          if(app.status!=='new') html+='<button class="app-btn" style="border-color:var(--gilt);color:var(--gilt)" onclick="setStatus('+app.id+',\'new\')">Reset</button>';
+          html+='<button class="app-btn delete" onclick="deleteApp('+app.id+')">Delete</button>';
+          html+='</div></div>';
+        });
+
+        html+='</div>';
+      });
+
+      container.innerHTML=html;
+    }
+
+    function esc(s){
+      if(!s) return '';
+      var d=document.createElement('div');
+      d.textContent=s;
+      return d.innerHTML;
+    }
+
+    function setFilter(f){currentFilter=f;render()}
+
+    function setStatus(id,status){
+      var apps=getApps();
+      apps.forEach(function(a){if(a.id===id) a.status=status});
+      saveApps(apps);
+      render();
+    }
+
+    function deleteApp(id){
+      if(!confirm('Delete this application permanently?')) return;
+      var apps=getApps().filter(function(a){return a.id!==id});
+      saveApps(apps);
+      render();
+    }
+
+    function downloadCV(id){
+      var apps=getApps();
+      var app=apps.find(function(a){return a.id===id});
+      if(!app||!app.cvData) return;
+      var a=document.createElement('a');
+      a.href=app.cvData;
+      a.download=app.cvName||'cv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    render();
+  </script>
+</body>
+</html>

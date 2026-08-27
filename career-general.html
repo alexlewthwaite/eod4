@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Application — Careers — Earl of Derby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Jost:wght@300;400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Nomark';src:url('assets/fonts/nomark.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  :root{--ink:#142A3D;--ink-deep:#0E1F2E;--ink-lift:#1C3247;--paper:#ECEBE2;--gilt:#B9A36A;--gilt-soft:#CBB984;--green:#4C6A54;--green-soft:#6E8C73;--hairline:rgba(185,163,106,.30);--ink-dim:rgba(20,42,61,.66);--cream-dim:rgba(236,235,226,.62)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+  .eyebrow{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:400;letter-spacing:.4em;text-transform:uppercase;color:var(--gilt);padding-left:.4em}
+  h1,h2,h3{font-family:'Nomark',serif;font-weight:400;font-style:normal;line-height:1.15;letter-spacing:.02em}
+  h1{-webkit-text-stroke:.8px currentColor}h2{-webkit-text-stroke:.5px currentColor}h3{-webkit-text-stroke:.3px currentColor}
+
+  header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:.9rem clamp(1.2rem,4vw,3rem);background:rgba(20,42,61,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline)}
+  .brand-lockup{display:flex;align-items:center;text-decoration:none}
+  .brand-lockup .nav-logo{height:18px;width:auto}
+  nav.main{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.2rem);margin-left:auto;margin-right:clamp(1.2rem,2.4vw,2.2rem)}
+  nav.main a{color:var(--cream-dim);text-decoration:none;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;transition:color .3s}
+  nav.main a:hover,nav.main a.active{color:var(--paper)}
+  nav.main a.active{color:var(--gilt-soft)}
+  .btn{display:inline-flex;align-items:center;gap:.55em;font-family:'Jost',sans-serif;font-weight:400;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:.7em 1.4em;border:1px solid var(--gilt);color:var(--ink);background:var(--gilt);text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+  .btn:hover{background:var(--gilt-soft);border-color:var(--gilt-soft)}
+  .btn .arrow{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .btn:hover .arrow{transform:translateX(4px)}
+  .nav-book{flex-shrink:0}
+
+  .hero{position:relative;min-height:42vh;display:flex;align-items:flex-end;color:var(--paper);background:var(--ink)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,46,.85),rgba(14,31,46,.4))}
+  .hero-inner{position:relative;z-index:2;padding:clamp(2rem,6vw,4.5rem);max-width:780px}
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem);color:var(--paper);margin:.5rem 0 1rem}
+  .hero p{font-size:clamp(1rem,1.6vw,1.18rem);color:var(--cream-dim);max-width:52ch;margin-bottom:1.8rem;font-weight:300}
+  .hero .eyebrow{color:var(--gilt-soft)}
+
+  .back-link{display:inline-flex;align-items:center;gap:.5em;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;margin-bottom:1.2rem;transition:color .3s}
+  .back-link:hover{color:var(--paper)}
+  .back-link .arrow{transition:transform .3s}
+  .back-link:hover .arrow{transform:translateX(-4px)}
+
+  .vacancy-tag{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;padding:.3em .7em;white-space:nowrap}
+  .vacancy-tag.type{color:var(--gilt-soft);background:rgba(185,163,106,.15)}
+
+  section{padding:clamp(2.2rem,4.2vw,3.4rem) clamp(1.2rem,5vw,3rem)}
+  .wrap{max-width:1180px;margin:0 auto}
+  .section-head{margin-bottom:clamp(2rem,4vw,3rem)}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-top:.8rem}
+
+  .role-content{max-width:780px}
+  .role-content p{color:var(--ink-dim);font-size:.95rem;margin-bottom:.8rem}
+
+  .form-group{margin-bottom:1.4rem}
+  .form-group label{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gilt);margin-bottom:.5rem;font-weight:400}
+  .form-group input,.form-group textarea,.form-group select{width:100%;padding:.8rem 1rem;font-family:'Jost',sans-serif;font-weight:300;font-size:.95rem;color:var(--ink);background:rgba(255,255,255,.5);border:1px solid var(--hairline);outline:none;transition:border-color .3s,background .3s;-webkit-appearance:none;appearance:none}
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gilt);background:rgba(255,255,255,.8)}
+  .form-group textarea{resize:vertical;min-height:120px}
+  .form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B9A36A' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;cursor:pointer}
+  .form-group input::placeholder,.form-group textarea::placeholder{color:var(--ink-dim);opacity:.5}
+
+  .file-upload{position:relative;display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+  .file-upload input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+  .file-upload-label{display:inline-flex;align-items:center;gap:.5em;padding:.7em 1.4em;font-family:'Jost',sans-serif;font-weight:400;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--gilt);color:var(--gilt);background:transparent;cursor:pointer;transition:background .3s,color .3s}
+  .file-upload-label:hover{background:var(--gilt);color:var(--ink)}
+  .file-name{font-size:.85rem;color:var(--ink-dim)}
+
+  .form-status{display:none;padding:1rem 1.2rem;margin-top:1rem;font-size:.9rem}
+  .form-status.success{display:block;background:rgba(76,106,84,.12);border:1px solid var(--green-soft);color:var(--green)}
+
+  footer{background:var(--ink-deep);color:var(--cream-dim);padding:clamp(2.5rem,5vw,3.5rem) clamp(1.2rem,5vw,3rem)}
+  .foot-grid{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:flex-start}
+  .foot-col .wm-sm{font-family:'Fraunces',serif;color:var(--paper);font-size:1.05rem;letter-spacing:.16em;margin-bottom:.8rem;display:block}
+  .foot-col p{font-size:.84rem;color:var(--cream-dim);line-height:1.8}
+  .foot-col a{color:var(--cream-dim);text-decoration:none}
+  .foot-col a:hover{color:var(--paper)}
+  .foot-nav{display:flex;flex-direction:column;gap:.7rem}
+  .foot-nav a{color:var(--cream-dim);text-decoration:none;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;transition:color .3s}
+  .foot-nav a:hover{color:var(--paper)}
+  .copyright{width:100%;text-align:center;margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid rgba(185,163,106,.2);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(236,235,226,.4)}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  *:focus-visible{outline:2px solid var(--gilt-soft);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+  @media(max-width:600px){nav.main{display:none}}
+</style>
+</head>
+<body>
+
+  <header>
+    <a class="brand-lockup" href="index.html" aria-label="Earl of Derby — home">
+      <img class="nav-logo" src="assets/img/wordmark-light.png" alt="Earl of Derby">
+    </a>
+    <nav class="main">
+      <a href="hotel.html">Hotel</a>
+      <a href="wine-bar.html">Wine Bar</a>
+      <a href="cafe.html">Café</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn nav-book" href="https://bookdirect.prenohq.com/inst/#home?propertyId=902IjR75amwgXNCLJOeiqY7pHjpVEmDpVbcp8KhZlqZOxL9j4mU0MzcyMiI=&amp;JDRN=Y" target="_blank" rel="noopener">Book a suite <span class="arrow">→</span></a>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <a class="back-link" href="careers.html"><span class="arrow">←</span> All vacancies</a>
+      <span class="eyebrow">Careers</span>
+      <h1>General Application</h1>
+      <p>Don't see the right role right now? Send us your CV and a few words about yourself — we'll keep you in mind when something comes up.</p>
+      <span class="vacancy-tag type">Talent pool</span>
+    </div>
+  </div>
+
+  <section class="reveal">
+    <div class="wrap">
+      <div class="role-content">
+        <div class="section-head">
+          <span class="eyebrow">Your details</span>
+          <h2>Send us your CV</h2>
+        </div>
+        <form id="applyForm" onsubmit="return handleApply(event)">
+          <div class="form-group">
+            <label for="apply-name">Your name</label>
+            <input type="text" id="apply-name" name="name" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <label for="apply-email">Email address</label>
+            <input type="email" id="apply-email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="apply-phone">Phone number</label>
+            <input type="tel" id="apply-phone" name="phone" placeholder="+44" required>
+          </div>
+          <div class="form-group">
+            <label for="apply-area">Area of interest</label>
+            <select id="apply-area" name="area" required>
+              <option value="" disabled selected>What kind of role interests you?</option>
+              <option value="Front of house">Front of house</option>
+              <option value="Kitchen">Kitchen</option>
+              <option value="Bar">Bar</option>
+              <option value="Management">Management</option>
+              <option value="Housekeeping">Housekeeping</option>
+              <option value="Any / flexible">Any / flexible</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Upload your CV</label>
+            <div class="file-upload">
+              <input type="file" id="apply-cv" name="cv" accept=".pdf,.doc,.docx" required onchange="updateFileName(this)">
+              <span class="file-upload-label">Choose file</span>
+              <span class="file-name">No file selected</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="apply-cover">Tell us about yourself (optional)</label>
+            <textarea id="apply-cover" name="cover" placeholder="A bit about your experience and what you're looking for"></textarea>
+          </div>
+          <button type="submit" class="btn">Submit application <span class="arrow">→</span></button>
+          <div id="applyStatus" class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <span class="wm-sm">EARL <em>of</em> DERBY</span>
+        <p>1 Parliament Square<br>Castletown, Isle of Man<br><a href="mailto:hello@earlofderby.im">hello@earlofderby.im</a><br><a href="tel:+447624477744">+44 7624 477744</a></p>
+      </div>
+      <nav class="foot-nav">
+        <a href="hotel.html">Hotel</a>
+        <a href="wine-bar.html">Wine Bar</a>
+        <a href="cafe.html">Café</a>
+        <a href="contact.html">Contact</a>
+        <a href="careers.html">Careers</a>
+      </nav>
+    </div>
+    <div class="copyright">© Picaro Limited 2026</div>
+  </footer>
+
+  <script>
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    } else {document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
+
+    function updateFileName(input){
+      input.parentElement.querySelector('.file-name').textContent = input.files.length ? input.files[0].name : 'No file selected';
+    }
+
+    function handleApply(e){
+      e.preventDefault();
+      var f=e.target;
+      var reader=new FileReader();
+      var file=f.cv.files[0];
+      reader.onload=function(){
+        var apps=[];
+        try{apps=JSON.parse(localStorage.getItem('eod-applications')||'[]')}catch(e){}
+        apps.push({
+          id:Date.now(),
+          role:'General Application',
+          area:f.area.value,
+          name:f.name.value,
+          email:f.email.value,
+          phone:f.phone.value,
+          cover:f.cover.value,
+          cvName:file.name,
+          cvData:reader.result,
+          date:new Date().toISOString(),
+          status:'new'
+        });
+        localStorage.setItem('eod-applications',JSON.stringify(apps));
+        var s=document.getElementById('applyStatus');
+        s.className='form-status success';
+        s.textContent='Thank you — we\'ve received your CV and will keep you in mind for future opportunities.';
+        f.reset();
+        f.querySelector('.file-name').textContent='No file selected';
+      };
+      reader.readAsDataURL(file);
+      return false;
+    }
+  </script>
+</body>
+</html>
